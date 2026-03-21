@@ -1,0 +1,15 @@
+[Unit]
+Description=Claude Code Telegram Health Check Listener
+After=network-online.target claude-telegram.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/reki-site
+EnvironmentFile=%h/.claude/telegram-channel.env
+ExecStart=%h/reki-site/telegram-healthcheck.sh listen
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target
